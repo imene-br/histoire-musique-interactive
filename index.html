@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voyage Musical — Histoire de la Musique</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+ <!-- Feuille de style externe -->
+  <link rel="stylesheet" href="style.css">
+<!-- Favicon emoji -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>">
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">♩ Voyage Musical</div>
+  <div class="nav-links">
+    <a class="nav-link active" href="#hero">Accueil</a>
+    <a class="nav-link" href="#timeline-section">Timeline</a>
+    <a class="nav-link" href="#media-section">Médias</a>
+    <a class="nav-link" href="#evolution-section">Évolution</a>
+    <a class="nav-link" href="#pedagogy-section">Pédagogie</a>
+    <a class="nav-link" href="#instruments-section">Instruments</a>
+    <a class="nav-link" href="#glossary-section">Glossaire</a>
+    <a class="nav-link" href="#auteur">Auteur</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a class="nav-link" href="#hero" onclick="toggleMenu()">Accueil</a>
+  <a class="nav-link" href="#timeline-section" onclick="toggleMenu()">Timeline</a>
+  <a class="nav-link" href="#media-section" onclick="toggleMenu()">Médias</a>
+  <a class="nav-link" href="#evolution-section" onclick="toggleMenu()">Évolution</a>
+  <a class="nav-link" href="#pedagogy-section" onclick="toggleMenu()">Pédagogie</a>
+  <a class="nav-link" href="#instruments-section" onclick="toggleMenu()">Instruments</a>
+  <a class="nav-link" href="#glossary-section" onclick="toggleMenu()">Glossaire</a>
+  <a class="nav-link" href="#auteur" onclick="toggleMenu()">Auteur</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines">
+    <svg viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice">
+      <line x1="0" y1="200" x2="1400" y2="200" stroke="#D4AF37" stroke-width="0.5"/>
+      <line x1="0" y1="280" x2="1400" y2="280" stroke="#D4AF37" stroke-width="0.5"/>
+      <line x1="0" y1="360" x2="1400" y2="360" stroke="#D4AF37" stroke-width="0.5"/>
+      <line x1="0" y1="440" x2="1400" y2="440" stroke="#D4AF37" stroke-width="0.5"/>
+      <line x1="0" y1="520" x2="1400" y2="520" stroke="#D4AF37" stroke-width="0.5"/>
+      <text x="100" y="195" font-size="18" fill="#D4AF37" opacity="0.4">𝄞</text>
+      <text x="250" y="275" font-size="14" fill="#D4AF37" opacity="0.3">♩</text>
+      <text x="450" y="355" font-size="16" fill="#D4AF37" opacity="0.35">♪</text>
+      <text x="700" y="195" font-size="20" fill="#D4AF37" opacity="0.3">𝄢</text>
+      <text x="900" y="275" font-size="14" fill="#D4AF37" opacity="0.4">♫</text>
+      <text x="1100" y="355" font-size="18" fill="#D4AF37" opacity="0.25">♬</text>
+      <text x="1300" y="195" font-size="16" fill="#D4AF37" opacity="0.3">♩</text>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Site éducatif · Lycée Aïcha Oum El Mouminine</div>
+    <h1 class="hero-title">Voyage à travers<br><span>l'Histoire</span><br>de la Musique</h1>
+    <p class="hero-sub">De la flûte en os préhistorique aux algorithmes génératifs — explorez 40 000 ans d'invention sonore à travers les civilisations.</p>
+    <a class="hero-cta" href="#timeline-section">
+      Commencer le voyage
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 8h10M9 4l4 4-4 4"/>
+      </svg>
+    </a>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Défiler</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ TIMELINE ═══ -->
+<section id="timeline-section">
+  <div class="timeline-header">
+    <div class="section-label">Chronologie interactive</div>
+    <h2 class="section-title" style="font-family:var(--ff-display)">Les grandes époques musicales</h2>
+    <p class="section-lead" style="color:var(--text-muted);font-size:1rem;max-width:500px;margin:0 auto">Cliquez sur une période pour découvrir son univers sonore, ses instruments et ses compositeurs.</p>
+  </div>
+
+  <div class="timeline-scroll-wrap">
+    <div class="timeline-track" id="timelineTrack"></div>
+  </div>
+
+  <div class="era-detail" id="eraDetail">
+    <div class="detail-grid">
+      <div class="detail-left">
+        <div class="detail-era-label" id="d-label"></div>
+        <h3 class="detail-title" id="d-title"></h3>
+        <p class="detail-desc" id="d-desc"></p>
+        <ul class="detail-keys" id="d-keys"></ul>
+      </div>
+      <div class="detail-right">
+        <div class="composers-title">Figures majeures</div>
+        <div class="composers-list" id="d-composers"></div>
+        <div class="instruments-visual">
+          <div class="composers-title" style="margin-bottom:.5rem">Instruments emblématiques</div>
+          <div class="instruments-row" id="d-instruments"></div>
+        </div>
+      </div>
+    </div>
+    <div class="detail-close" onclick="closeDetail()">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M10 4L4 10M4 4l6 6"/>
+      </svg>
+      Fermer ce panneau
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ MÉDIAS ═══ -->
+<section class="section reveal" id="media-section">
+  <div id="youtube-player-wrap" style="margin-top:20px;text-align:center;">
+  <div id="youtube-player"></div>
+  </div>
+  <div class="section-header">
+    <div class="section-label">Univers sonore & visuel</div>
+    <h2 class="section-title" style="font-family:var(--ff-display)">Galerie multimédia</h2>
+    <p class="section-lead">Explorez les images et les sons de chaque époque musicale.</p>
+  </div>
+
+  <!-- Audio -->
+  <div class="audio-section">
+    <div class="audio-title">🎵 Extraits représentatifs par époque</div>
+    <div class="audio-tracks" id="audioTracks"></div>
+    <p style="font-size:.75rem;color:var(--text-dim);margin-top:1rem;text-align:center;">Les pistes jouent des tonalités générées — utilisez Spotify ou YouTube pour de vraies reconstitutions.</p>
+  </div>
+
+  <!-- Gallery -->
+  <div class="gallery-tabs" id="galleryTabs"></div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ ÉVOLUTION ═══ -->
+<section class="section reveal" id="evolution-section">
+  <div class="section-header">
+    <div class="section-label">Analyse musicologique</div>
+    <h2 class="section-title" style="font-family:var(--ff-display)">Évolution des styles</h2>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">Complexité harmonique par époque (indice relatif)</div>
+    <div class="bar-chart" id="barChart"></div>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">Portée géographique de chaque style musical</div>
+    <div class="bar-chart" id="barChart2"></div>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">Frise événementielle — jalons historiques</div>
+    <div class="frise" id="frise"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ PÉDAGOGIE ═══ -->
+<section class="section reveal" id="pedagogy-section">
+  <div class="section-header">
+    <div class="section-label">Ressources pédagogiques</div>
+    <h2 class="section-title" style="font-family:var(--ff-display)">Résumés par époque</h2>
+    <p class="section-lead">Des synthèses claires pour réviser et comprendre chaque période musicale.</p>
+  </div>
+  <div class="pedagogy-grid" id="pedagogyGrid"></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ INSTRUMENTS GALLERY ═══ -->
+<section id="instruments-section">
+  <div class="instr-gallery-wrap">
+    <div class="section-header reveal">
+      <div class="section-label">Lutherie & organologie</div>
+      <h2 class="section-title" style="font-family:var(--ff-display)">Les instruments à travers les âges</h2>
+      <p class="section-lead">Des illustrations détaillées de chaque instrument emblématique, de l'Antiquité à l'ère numérique.</p>
+    </div>
+    <div class="instr-tabs" id="instrTabs"></div>
+    <div class="instr-grid" id="instrGrid"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ GLOSSAIRE ═══ -->
+<section class="section reveal" id="glossary-section">
+  <div class="section-header">
+    <div class="section-label">Vocabulaire musical</div>
+    <h2 class="section-title" style="font-family:var(--ff-display)">Glossaire</h2>
+  </div>
+  <div class="glossary-search">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="var(--text-dim)" stroke-width="1.5">
+      <circle cx="6" cy="6" r="4"/><path d="M10 10l2.5 2.5"/>
+    </svg>
+    <input type="text" id="glossarySearch" placeholder="Rechercher un terme..." oninput="filterGlossary()">
+  </div>
+  <div class="glossary-grid" id="glossaryGrid"></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ AUTEUR ═══ -->
+<section id="auteur" class="reveal">
+  <div class="auteur-inner">
+    <div class="section-label" style="display:block;text-align:center;margin-bottom:2rem">À propos</div>
+    <div class="auteur-avatar">🎓</div>
+    <h2 class="auteur-name">BENRABIA Sabrina</h2>
+    <p class="auteur-role">Élève · 1ère  / S 5 · Année 2025–2026</p>
+    <div class="auteur-info">
+      <div class="auteur-stat">
+        <div class="auteur-stat-val">7</div>
+        <div class="auteur-stat-label">Époques couvertes</div>
+      </div>
+      <div class="auteur-stat">
+        <div class="auteur-stat-val">24</div>
+        <div class="auteur-stat-label">Termes au glossaire</div>
+      </div>
+      <div class="auteur-stat">
+        <div class="auteur-stat-val">40k</div>
+        <div class="auteur-stat-label">Ans d'histoire</div>
+      </div>
+    </div>
+    <p class="auteur-desc">Ce projet a été réalisé dans le cadre d'un cours  de musique. L'objectif est de présenter de manière interactive et pédagogique l'évolution des styles musicaux à travers les grandes périodes historiques, en mettant en lumière les liens entre musique, société et innovations techniques.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Fait avec passion · <strong>Voyage Musical</strong> · Site éducatif · 2025–2026</p>
+  <p style="margin-top:.5rem;font-size:.72rem">♩ ♪ ♫ ♬ — Histoire de la musique de l'Antiquité à nos jours</p>
+</footer>
+<!-- Script externe -->
+ <script src="[https://www.youtube.com/iframe_api](https://www.youtube.com/iframe_api)"></script>
+ <script src="main.js"></script>
+</body>
+</html>
